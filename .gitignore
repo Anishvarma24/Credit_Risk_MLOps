@@ -1,11 +1,23 @@
+# Virtual environment
 .venv/
+
+# IDE
 .idea/
+
+# Python cache
 __pycache__/
 *.pyc
 
+# MLflow
 mlruns/
 mlflow.db
 
+# Model files
 models/*.pkl
 
+# DVC cache
+.dvc/cache/
+
+# Temporary files
 .DS_Store
+*.log

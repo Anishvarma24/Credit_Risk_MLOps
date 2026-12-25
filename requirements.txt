@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+pydantic
+mlflow
+evidently==0.4.30
+dvc
+pytest
+httpx

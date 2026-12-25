@@ -1,0 +1,5 @@
+outs:
+- md5: 5d94038fe619aca62dac56af5099dc29
+  size: 95857
+  hash: md5
+  path: indian_credit_data.csv

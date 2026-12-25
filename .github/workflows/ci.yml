@@ -1,3 +1,4 @@
+
 name: Credit Risk MLOps CI/CD
 
 on:
@@ -10,7 +11,6 @@ on:
 
 jobs:
   build-and-test:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -25,24 +25,35 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pandas scikit-learn joblib fastapi uvicorn evidently==0.4.30
+          pip install -r requirements.txt
 
-      - name: Download dataset
+      - name: Configure DVC authentication
+        env:
+          DAGSHUB_USERNAME: ${{ secrets.DAGSHUB_USERNAME }}
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
         run: |
-          mkdir -p data/raw
-          curl -L -o /tmp/german.zip https://archive.ics.uci.edu/static/public/144/statlog+german+credit+data.zip
-          unzip -o /tmp/german.zip -d data/raw
-          test -f data/raw/german.data-numeric
+          dvc remote modify origin --local auth basic
+          dvc remote modify origin --local user "$DAGSHUB_USERNAME"
+          dvc remote modify origin --local password "$DAGSHUB_TOKEN"
 
-      - name: Run retraining
+      - name: Pull DVC dataset
         run: |
-          mkdir -p models
-          python src/retrain.py
+          dvc pull
+
+      - name: Train ML model
+        env:
+          CI: "true"
+        run: |
+          python src/train_indian_model.py
+
+      - name: Run automated tests
+        run: |
+          python -m pytest -v
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall api src monitoring tests
 
       - name: Build Docker image
         run: |
-          docker build -t credit-risk-api .
-
-      - name: Verify API code
-        run: |
-          python -m compileall api src monitoring
+          docker build -t credit-risk-mlops .

@@ -1,147 +1,100 @@
-# Credit Risk Prediction System
+# Indian Credit Risk Prediction System
 
 ## Project Overview
+An end-to-end Machine Learning and MLOps application that predicts the credit risk of Indian loan applicants.
 
-The Credit Risk Prediction System is a Machine Learning and MLOps-based application that predicts the credit risk of a loan applicant using financial and historical information.
-
-The system provides:
-
-- Machine Learning based credit risk prediction
-- Experiment tracking using MLflow
-- Dataset versioning using DVC
-- Remote storage using DagsHub
-- REST API using FastAPI
-- Containerization using Docker
-- Data drift monitoring using Evidently AI
-- Controlled model retraining
-- CI automation using GitHub Actions
-- Web-based frontend for prediction
-
----
-
-## Team Members
-
-- ALAPATI AASRITH
+## Team Member
 - KUTCHARLAPATI ANISH VARMA
-- MADASU SAI PAVAN
-
----
-
-## Project Objective
-
-The main objective is to develop an automated credit-risk assessment system that can consistently evaluate an applicant's financial and historical data and classify the applicant as:
-
-- Good Risk
-- Bad Risk
-
-The project also demonstrates an end-to-end MLOps workflow for managing the machine learning lifecycle.
-
----
 
 ## Dataset
-
-The project uses the UCI Statlog German Credit Data dataset.
-
-Dataset details:
-
-- Number of records: 1000
-- Number of columns: 25
-- Features: 24
-- Target: 1
-
-Target mapping used in the project:
-
-- 1 → Good Risk (0)
-- 2 → Bad Risk (1)
-
-Target distribution:
-
-- Good Risk: 700
-- Bad Risk: 300
-
----
+Synthetic Indian Credit Risk Dataset
+- Total records: 2,000
+- Input features: 8
+- Target: credit_risk
+- 0 = Low Risk
+- 1 = High Risk
 
 ## Machine Learning Model
-
-The project uses:
-
-**Logistic Regression**
-
-Training process:
-
-1. Load the dataset
-2. Separate features and target
-3. Convert target values
-4. Split data into training and testing sets
-5. Train Logistic Regression
-6. Evaluate the model
-7. Save the trained model
-
-Train/Test split:
-
-- Training data: 80%
-- Testing data: 20%
+- Algorithm: Logistic Regression
+- Numerical preprocessing: StandardScaler
+- Categorical preprocessing: OneHotEncoder
+- Training: 80%
+- Testing: 20%
 - Random State: 42
-
----
+- Class Weight: Balanced
 
 ## Model Performance
 
-Model:
+| Metric | Result |
+|---|---:|
+| Dataset Records | 2,000 |
+| Test Records | 400 |
+| Accuracy | 88% |
+| Low Risk Precision | 92% |
+| High Risk Precision | 83% |
+| Low Risk Recall | 88% |
+| High Risk Recall | 88% |
 
-**Logistic Regression**
-
-Accuracy:
-
-**77%**
-
-Classification performance:
-
-| Class | Precision | Recall | F1-Score |
-|------|-----------|--------|----------|
-| Good Risk | 0.80 | 0.90 | 0.85 |
-| Bad Risk | 0.67 | 0.47 | 0.55 |
-
-Overall Accuracy: **0.77**
-
----
+## Technologies
+- Python 3.11
+- Pandas and NumPy
+- Scikit-learn
+- MLflow
+- DVC and DagsHub
+- FastAPI
+- Docker
+- Evidently AI
+- Git and GitHub Actions
+- HTML, CSS and JavaScript
 
 ## MLOps Architecture
 
 ```text
-                    Dataset
-                       |
-                       v
-                 Data Versioning
-                     DVC
-                       |
-                       v
-                    DagsHub
-                       |
-                       v
-                Data Processing
-                       |
-                       v
-                Model Training
-                       |
-                       v
-                 ML Evaluation
-                       |
-                       v
-                    MLflow
-                       |
-                       v
-              Trained ML Model
-                       |
-              +--------+--------+
-              |                 |
-              v                 v
-          FastAPI            Monitoring
-              |              Evidently
-              v                 |
-           Docker               |
-              |                 v
-              +----------> Retraining
-                       |
-                       v
-                 GitHub Actions
+Indian Credit Dataset
+        |
+        v
+    DVC / DagsHub
+        |
+        v
+  Data Processing
+        |
+        v
+  Model Training
+        |
+        v
+  Model Evaluation
+        |
+        v
+      MLflow
+        |
+        v
+  Model Registry
+        |
+        v
+     FastAPI
+        |
+        v
+  Web Frontend
+  ```
+### Additional Components
+- Data Drift Monitoring
+- Model Retraining
+- Docker Containerization
+- GitHub Actions CI
+
+## Model Management
+- MLflow Experiment: Indian_Credit_Risk_Prediction
+- Registered Model: IndianCreditRiskModel
+- Latest registered version: 3
+- Model file: models/indian_credit_risk_model.pkl
+
+## Testing
+- Home endpoint: Passed
+- Low Risk prediction: Passed
+- High Risk prediction: Passed
+- Invalid employment type: Passed
+
+**Total: 4/4 tests passed.**
+
+## Conclusion
+This project demonstrates an end-to-end MLOps workflow for Indian credit risk prediction, including dataset versioning, model training, experiment tracking, model registry, API deployment, monitoring, retraining and automated testing.
